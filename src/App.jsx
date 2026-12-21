@@ -1,7 +1,12 @@
+
+import Routerapp from "./AppRouter/Routerapp"
 import Carousel from "./components/Carousel"
 import Footer from "./components/Footer"
 import { Header } from "./components/Header"
+import { Blog } from "./pages/blog/Blog"
+import { Cart } from "./pages/cart/Cart"
 import Home from "./pages/Home/Home"
+import { Products } from "./pages/products/Products"
 import Parent from "./Props/Parent"
 
 export const App = ()=>{
@@ -9,11 +14,9 @@ export const App = ()=>{
     <>
 
   <Header />
-<Home />
-
+<Routerapp />
   <Footer />
 
-  {/* <Parent /> */}
 
     </>  
   )

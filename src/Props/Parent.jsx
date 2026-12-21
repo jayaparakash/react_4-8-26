@@ -1,34 +1,19 @@
-import React from 'react'
-import { Child } from './Child'
-import { products } from '../Uitls/dataprops'
+import { Child } from "./Child"
 
 const Parent = () => {
+ 
   return (
   <>
 <center>
-    <h1>This is Parent Component </h1>
-
-  <div className="row">
-      {
-        products.map(item=>
-            <Child 
-                id={item.id}
-                title={item.title}
-                img={item.image}
-                desc={item.description}
-                price={item.price}
-            />
-        )    
-    }
-  </div>
-
-    
+<Child />
 </center>
   </>
   )
 }
 
-export default Parent
+export default Parent;
+
+
 
 
 
