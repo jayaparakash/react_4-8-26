@@ -3,12 +3,15 @@ import Home from '../pages/Home/Home'
 import { Products } from '../pages/products/Products'
 import { Blog } from '../pages/blog/Blog'
 import { Cart } from '../pages/cart/Cart'
+import { SinglePageProduct } from '../features/ProductsData/SinglePageProduct'
 export default function Routerapp() {
 
     let myroutes = [
         {path:'/' ,element:<Home />},
         {path:'/products' , element:<Products />},
+         {path:'/products/:id', element:<SinglePageProduct />},
         {path:'/blog' , element:<Blog />},
+       
         {path:'/cart' , element:<Cart />}
     ]
   return (
@@ -88,6 +91,38 @@ export default function Routerapp() {
                             link is modren way using inplace of anchor tag 
 
                     <a></a> => bullkcart
+
+
+
+
+
+                     useParams
+
+                        which is external router-dom hooks
+                        which helps to access daynamic parameter
+                        dynamic routing 
+                    single page product 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

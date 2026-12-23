@@ -1,12 +1,19 @@
-import { ProductsList } from "../../features/ProductsData/ProductsList"
+// import { ProductsList } from "../../features/ProductsData/ProductsList"
+
+import React, { Suspense } from "react"
+import { Loader } from "../../components/Loader/Loader"
+
+let ProductsList = React.lazy(()=>import('../../features/ProductsData/ProductsList'))
 
 export const Products = ()=>{
     return(
         <>
         <center>
-            <h1>This is products Page</h1>
-
-            <ProductsList />
+          
+          <Suspense fallback={<center><Loader /></center>}>
+                <ProductsList />
+          </Suspense>
+       
 
         {/* 
             Lifecyclemethods in react 
