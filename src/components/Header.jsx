@@ -25,7 +25,11 @@ export const Header = ()=>{
         </li>
 
          <li className="nav-item">
-          <a className="nav-link" href="/cart" >cart</a>
+          <Link className="nav-link" to="/form" >Form</Link>
+        </li>
+
+         <li className="nav-item">
+          <Link className="nav-link" to="/cart" >cart</Link>
         </li>
        
        

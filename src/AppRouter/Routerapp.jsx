@@ -4,6 +4,7 @@ import { Products } from '../pages/products/Products'
 import { Blog } from '../pages/blog/Blog'
 import { Cart } from '../pages/cart/Cart'
 import { SinglePageProduct } from '../features/ProductsData/SinglePageProduct'
+import { Form } from '../pages/form/Form'
 export default function Routerapp() {
 
     let myroutes = [
@@ -11,7 +12,7 @@ export default function Routerapp() {
         {path:'/products' , element:<Products />},
          {path:'/products/:id', element:<SinglePageProduct />},
         {path:'/blog' , element:<Blog />},
-       
+        {path:'/form',element:<Form />},
         {path:'/cart' , element:<Cart />}
     ]
   return (
