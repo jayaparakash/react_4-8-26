@@ -5,17 +5,36 @@ export const SignUp = () => {
 
     let navigateLoc = useNavigate()
 
-
-    let [name, setName] = useState('')
-    let [email, setEmail] = useState('')
-    let [password, setPassword] = useState('')
-    let [number, setNumber] = useState('')
-
+    // let [name, setName] = useState('')
+    // let [email, setEmail] = useState('')
+    // let [password, setPassword] = useState('')
+    // let [number, setNumber] = useState('')
 
     // let [errName, setErrName] = useState('')
     // let [errPass, setErrPass] = useState('')
     // let [errEmail, setErrEmail] = useState('')
     // let [errmob, setErrMob] = useState('')
+
+    let [form,setForm] = useState({
+        name:'',
+        email:'',
+        password:'',
+        number:'' 
+    })
+
+
+
+    function handle(e) {
+
+        let {name,value} = e.target
+
+        setForm((prev)=> {
+            (console.log( {...prev, [name]:value}))
+            return {...prev, [name]:value}
+
+        })
+
+    }
 
 
     let namepatt = /^[A-Z][a-z]{5,8}$/
@@ -26,7 +45,6 @@ export const SignUp = () => {
     let [message,setMessage] = useState('')
 
     function handleChange() {
-
         if (!name || !password || !email|| !number){
             return setMessage("Invalid fill the box")
         } 
@@ -46,18 +64,10 @@ export const SignUp = () => {
           if (!numpatt.test(number)) {
             return (setMessage(`number ${number} is invalid`))
         }
-
-
       
         setTimeout(()=>{
             navigateLoc('/')
         },1000)
-
-
-
-
-
-
 
         // if (name.length<=0) {
         //     setErrName('Kindly fill the userName input feild')
@@ -103,7 +113,7 @@ export const SignUp = () => {
                         <i className="fas fa-user fa-lg me-3 fa-fw"></i>
                         <div data-mdb-input-init className="form-outline flex-fill mb-0">
                             <label className="form-label" for="form3Example1c" >Your Name</label>
-                            <input type="text" id="form3Example1c" className="form-control"  onChange={(e)=>setName(e.target.value)}/>
+                            <input type="text" id="form3Example1c" className="form-control" name='name' value={form.name}  onChange={handle}/>
                             {/* <b className="text-danger">{message}</b> */}
                         </div>
                     </div>
@@ -112,7 +122,7 @@ export const SignUp = () => {
                         <i className="fas fa-envelope fa-lg me-3 fa-fw"></i>
                         <div data-mdb-input-init className="form-outline flex-fill mb-0">
                             <label className="form-label" for="form3Example3c">Your Email</label>
-                            <input type="email" id="form3Example3c" className="form-control" onChange={(e)=>setEmail(e.target.value)} />
+                            <input type="email" id="form3Example3c" className="form-control" name='email' value={form.email} onChange={handle} />
                             {/* <b className="text-danger">{message}</b> */}
 
                         </div>
@@ -122,7 +132,7 @@ export const SignUp = () => {
                         <i className="fas fa-lock fa-lg me-3 fa-fw"></i>
                         <div data-mdb-input-init className="form-outline flex-fill mb-0">
                             <label className="form-label" for="form3Example4c">Password</label>
-                            <input type="password" id="form3Example4c" className="form-control"  onChange={(e)=>setPassword(e.target.value)}/>
+                            <input type="password" id="form3Example4c" className="form-control" name='password' value={form.password} onChange={handle}/>
                             {/* <b className="text-danger">{message}</b> */}
    
                      </div>
@@ -132,7 +142,7 @@ export const SignUp = () => {
                         <i className="fas fa-key fa-lg me-3 fa-fw"></i>
                         <div data-mdb-input-init className="form-outline flex-fill mb-0">
                             <label className="form-label" for="form3Example4cd">MobileNumber</label>
-                            <input type="text" id="form3Example4cd" className="form-control" onChange={(e)=>setNumber(e.target.value)} />
+                            <input type="text" id="form3Example4cd" className="form-control" name='number' value={form.number} onChange={handle} />
                            
                         </div>
                     </div>
@@ -151,10 +161,10 @@ export const SignUp = () => {
                 </form>
 
 
-                <br />userName:{name}
+                {/* <br />userName:{name}
                 <br />password:{password}
                 <br />email:{email}
-                <br />number:{number}
+                <br />number:{number} */}
             </div>
         </>
     )
